@@ -4,12 +4,13 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { useSession, signOut } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
 import { ShoppingBag, User, Menu, X, Gem, ChevronDown } from 'lucide-react';
 import { useCart } from '../lib/cart';
 import { Button } from './ui/button';
 import { SearchButton } from './search';
 import WishlistButton from './wishlist-button';
+import SignOutButton from './sign-out-button';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -33,6 +34,7 @@ export default function Header() {
     { name: 'SALE', href: '/products?sale=true' },
     { name: 'Workshops', href: '/workshops' },
     { name: 'Über IRIN', href: '/about' },
+    { name: 'Kontakt', href: '/kontakt' },
   ];
 
   return (
@@ -128,14 +130,7 @@ export default function Header() {
                   <span className="hidden sm:block text-sm text-gray-600">
                     Hallo, {(session.user as any)?.firstName || session.user.name?.split(' ')[0]}
                   </span>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => signOut()}
-                    className="text-gray-600 hover:text-amber-600"
-                  >
-                    Abmelden
-                  </Button>
+                  <SignOutButton className="text-gray-600 hover:text-amber-600" />
                 </div>
               ) : (
                 <div className="hidden sm:flex space-x-2">

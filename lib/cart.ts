@@ -14,6 +14,14 @@ export interface CartItem {
 interface CartStore {
   items: CartItem[];
   addItem: (item: Omit<CartItem, 'quantity'> & { quantity?: number }) => void;
+  addToCart: (item: {
+    productId: string;
+    productName: string;
+    productImage: string;
+    price: number;
+    quantity: number;
+    size?: string;
+  }) => void;
   removeItem: (id: string, size?: string) => void;
   updateQuantity: (id: string, quantity: number, size?: string) => void;
   clearCart: () => void;
@@ -39,6 +47,32 @@ export const useCart = create<CartStore>()(
         } else {
           set({
             items: [...items, { ...item, quantity: item.quantity || 1 }]
+          });
+        }
+      },
+
+      addToCart: (item) => {
+        const { items } = get();
+        const cartItem = {
+          id: item.productId,
+          name: item.productName,
+          price: item.price,
+          image: item.productImage,
+          quantity: item.quantity,
+          size: item.size || 'Standard',
+        };
+
+        const existingItemIndex = items.findIndex(
+          (i) => i.id === cartItem.id && i.size === cartItem.size
+        );
+        
+        if (existingItemIndex > -1) {
+          const updatedItems = [...items];
+          updatedItems[existingItemIndex].quantity += cartItem.quantity;
+          set({ items: updatedItems });
+        } else {
+          set({
+            items: [...items, cartItem]
           });
         }
       },
@@ -80,7 +114,8 @@ export const useCart = create<CartStore>()(
       },
     }),
     {
-      name: 'sparkle-cart',
+      name: 'irin-jewelry-cart',
+      skipHydration: true,
     }
   )
 );
